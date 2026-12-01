@@ -19,6 +19,12 @@ const MALICIOUS = `
 
 <p align="center"><img src="https://example.com/logo.png" width="80" alt="logo"></p>
 
+<a style="position:fixed;inset:0;z-index:99999;display:block" href="https://evil.example">overlay-style</a>
+<a class="fixed inset-0 z-50 block" href="https://evil.example">overlay-class</a>
+<img src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" alt="data-src">
+<img src="https://example.com/a.png" srcset="https://example.com/a.png 1x, data:image/png;base64,AAAA 2x" alt="data-srcset">
+<a href="data:text/html,hi">data-href</a>
+
 [safe link](https://example.com)
 
 | a | b |
@@ -59,6 +65,18 @@ test("README HTML is sanitized before injection and keeps normal markup", async 
     for (const { name, value } of el.attributes) {
       assert.ok(!name.startsWith("on"), `event handler ${name} survived`);
       assert.ok(!/^\s*javascript:/i.test(value), `javascript: URL in ${name}`);
+    }
+  }
+
+  assert.equal(body.querySelector("[style]"), null, "style attribute survived");
+  for (const el of body.querySelectorAll("[class]")) {
+    for (const token of el.classList) {
+      assert.match(token, /^(language-.+|markdown-alert.*|octicon.*|mr-2)$/);
+    }
+  }
+  for (const el of body.querySelectorAll("[src],[srcset],[href],[poster]")) {
+    for (const a of ["src", "srcset", "href", "poster"]) {
+      assert.ok(!/data:/i.test(el.getAttribute(a) ?? ""), `data: URL in ${a}`);
     }
   }
 
