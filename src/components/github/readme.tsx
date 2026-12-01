@@ -1,8 +1,8 @@
 import React from "react";
 import { Callout } from "nextra/components";
-import { GitHubReadme } from "react-github-readme-md";
 import Link from "next/link";
 import { InfoCircledIcon } from "@radix-ui/react-icons";
+import { GitHubReadme } from "./safe-github-readme";
 
 const Readme: React.FC<{ username: string; repo: string }> = ({
   username,

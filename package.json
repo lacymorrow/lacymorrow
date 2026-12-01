@@ -7,7 +7,8 @@
     "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "eslint src",
-    "lint:fix": "eslint src --fix"
+    "lint:fix": "eslint src --fix",
+    "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -30,6 +31,7 @@
     "@types/three": "^0.177.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dompurify": "^3.5.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.562.0",
@@ -67,6 +69,7 @@
     "zustand": "5.0.9"
   },
   "devDependencies": {
+    "@types/jsdom": "^21.1.7",
     "@types/node": "25.0.3",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
@@ -80,6 +83,7 @@
     "eslint-plugin-mdx": "^3.6.2",
     "eslint-plugin-tailwindcss": "^3.18.2",
     "eslint-plugin-unused-imports": "^4.3.0",
+    "jsdom": "^26.1.0",
     "postcss": "8.5.6",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.7.2",
