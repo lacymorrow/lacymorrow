@@ -1,6 +1,3 @@
-// todo: block spam
-// - robertres lucido.leinteract@gmail.com
-
 import { receivingEmail, resendApiKey } from "@/config/config";
 import { Resend } from "resend";
 
@@ -19,10 +16,10 @@ const sendEmail = async (props: {
 	console.log('resend email to:', receivingEmail);
 
 	const { data, error } = await resend.emails.send({
-		from: 'Lacy Morrow <me@lacymorrow.com>',
+		from: 'Website Form <form@lacymorrow.com>',
 		to: [receivingEmail],
 		replyTo: email,
-		subject: `👻 [lm.com] ${name}${subject ? `: ${subject}` : ''}`,
+		subject: `👻 [lm.com] ${/@(test|example)\.com$/i.test(email || '') ? '[TEST] ' : ''}${name}${subject ? `: ${subject}` : ''}`,
 		html: `
 			<p>Via <b>${name}</b>:</p>
 			${tel ? `<p>${tel}</p>` : ''}
