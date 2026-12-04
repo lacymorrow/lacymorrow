@@ -17,7 +17,8 @@ import { $contact } from "@/config/strings";
 import { ResetIcon, RocketIcon } from "@radix-ui/react-icons";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useReducer, useState } from "react";
+import Script from "next/script";
+import { useEffect, useReducer, useState } from "react";
 // import { experimental_useFormStatus as useFormStatus } from "react-dom";
 
 interface StateType {
@@ -25,6 +26,8 @@ interface StateType {
   email: string;
   tel: string;
   message: string;
+  website: string;
+  turnstileToken: string;
 }
 
 const defaults: StateType = {
@@ -32,7 +35,11 @@ const defaults: StateType = {
   email: "",
   tel: "",
   message: "",
+  website: "",
+  turnstileToken: "",
 };
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const ContactForm = () => {
   const { toast } = useToast();
@@ -42,6 +49,10 @@ const ContactForm = () => {
     (currentState: StateType, newState: Partial<StateType>) => ({ ...currentState, ...newState }),
     defaults
   );
+
+  useEffect(() => {
+    (window as any).onTurnstile = (token: string) => setState({ turnstileToken: token });
+  }, []);
 
   const handleChange = (event: any) => {
     const { name, value } = event.target;
@@ -150,6 +161,28 @@ const ContactForm = () => {
             <CardDescription>{$contact.description}</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6">
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                onChange={handleChange}
+                value={state.website}
+              />
+            </div>
+            {turnstileSiteKey && (
+              <>
+                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+                <div
+                  className="cf-turnstile"
+                  data-sitekey={turnstileSiteKey}
+                  data-callback="onTurnstile"
+                />
+              </>
+            )}
             <div className="grid gap-2">
               <Label htmlFor="tel">Phone</Label>
               <Input
