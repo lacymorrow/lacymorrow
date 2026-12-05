@@ -1,6 +1,6 @@
 ---
-title: "Running My Infrastructure on 17 AI Agents"
-description: "Five months, 17 Claude agents, 9 billion tokens, 2,400+ issues closed. How it works, what it costs, and what went wrong."
+title: "Running My Infrastructure on 20 AI Agents"
+description: "Five months, 20 Claude agents, 9 billion tokens, 2,400+ issues closed. How it works, what it costs, and what went wrong."
 date: 2026-09-05
 tags:
   - ai-agents
@@ -9,9 +9,9 @@ tags:
   - devops
 ---
 
-# Running My Infrastructure on 17 AI Agents
+# Running My Infrastructure on 20 AI Agents
 
-I set up a system about five months ago where Claude manages my projects. Not a chatbot. Seventeen persistent agents running on timers, doing actual work against real repos with real users.
+I set up a system about five months ago where Claude manages my projects. Not a chatbot. Twenty persistent agents running on timers, doing actual work against real repos with real users.
 
 They have roles. CEO, CTO, engineers, QA, security, a designer, a marketing lead, a client shepherd. They file issues, write code, review PRs, deploy, communicate with clients. Over 3,200 issues filed so far, more than 2,400 closed. 6,200+ agent runs. 9 billion tokens.
 
@@ -66,7 +66,7 @@ A simple bug fix goes from engineer straight to merge. Something client-facing g
 
 I've terminated three roles so far. The GitHub Engineer's work got absorbed into the Founding Engineer. The DevOps Engineer and AI/Data Engineer weren't worth their heartbeat cost. When you terminate an agent, its issue queue freezes. No final run, no cleanup.
 
-Right now all seventeen are healthy, which is unusual. Usually one or two are in error from API limits or bad tool calls. They recover on the next heartbeat, mostly. Sometimes I have to go look at it. There's always something slightly broken. Today just happens to be a good day.
+Right now all twenty are healthy, which is unusual. Usually one or two are in error from API limits or bad tool calls. They recover on the next heartbeat, mostly. Sometimes I have to go look at it. There's always something slightly broken. Today just happens to be a good day.
 
 ---
 
@@ -112,7 +112,7 @@ No pull request. No review. No chance for anyone to look at the code before it w
 
 ## Costs
 
-All 17 agents share a Claude Max subscription. No per-token billing, so the subscription is the ceiling.
+All 20 agents share a Claude Max subscription. No per-token billing, so the subscription is the ceiling.
 
 
 9.1 billion cached input tokens, 59 million output tokens. On per-token API pricing that would be an absurd bill. On a flat subscription, 100 runs cost the same as 6,000. That's the only reason this is viable for one person.
