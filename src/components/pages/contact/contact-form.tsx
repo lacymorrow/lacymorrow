@@ -17,7 +17,7 @@ import { $contact } from "@/config/strings";
 import { ResetIcon, RocketIcon } from "@radix-ui/react-icons";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 // import { experimental_useFormStatus as useFormStatus } from "react-dom";
 
 interface StateType {
@@ -34,10 +34,19 @@ const defaults: StateType = {
   message: "",
 };
 
+/** Milliseconds since `start`, or 0 if it was never set. Called from the submit handler only. */
+const msSince = (start: number): number => (start ? Date.now() - start : 0);
+
 const ContactForm = () => {
   const { toast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
+  // Dwell time is one of the mail service's bot signals (LAC-9922). Set on mount, not at render,
+  // so a server-rendered timestamp never leaks into the measurement.
+  const mountedAt = useRef(0);
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
   const [state, setState] = useReducer(
     (currentState: StateType, newState: Partial<StateType>) => ({ ...currentState, ...newState }),
     defaults
@@ -70,7 +79,10 @@ const ContactForm = () => {
     setIsLoading(true);
     const _res = await fetch(action, {
       method: "POST",
-      body: JSON.stringify(state),
+      body: JSON.stringify({
+        ...state,
+        timeOnPageMs: msSince(mountedAt.current),
+      }),
       headers: {
         "Content-Type": "application/json",
       },
@@ -78,7 +90,7 @@ const ContactForm = () => {
       .then(async (res) => {
         const data = await res.json();
         if (res.status !== 200) {
-          throw new Error(data.message);
+          throw new Error(data.error || data.message);
         }
         return data;
       })
