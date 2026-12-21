@@ -82,17 +82,8 @@ const nextConfig = {
       destination: "/contact",
       permanent: true,
     },
-    // resume.lacy.sh is the one canonical resume; both old paths point straight at it.
-    {
-      source: "/about/resume",
-      destination: "https://resume.lacy.sh",
-      permanent: true,
-    },
-    {
-      source: "/resume",
-      destination: "https://resume.lacy.sh",
-      permanent: true,
-    },
+    // /resume and /about/resume -> https://resume.lacy.sh live only in vercel.json (single source).
+    // Trade: `next dev` no longer 308s them locally; they are external, so nothing is lost.
     {
       source: "/vcard",
       destination: "/contact",
